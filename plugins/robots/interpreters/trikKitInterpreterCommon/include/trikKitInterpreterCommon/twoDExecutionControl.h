@@ -64,6 +64,7 @@ public Q_SLOTS:
 	void reset() override;
 	void run() override;
 	void quit() override;
+	void cleanupTimers() override;
 
 private:
 	void notifyDisabled(const QString &methodName);

@@ -167,3 +167,12 @@ void TwoDExecutionControl::quit()
 {
 	Q_EMIT quitSignal();
 }
+
+void TwoDExecutionControl::cleanupTimers()
+{
+	for (auto &&timer : mTimers) {
+		QMetaObject::invokeMethod(timer, &utils::AbstractTimer::stop, Qt::QueuedConnection);
+		timer->deleteLater();
+	}
+	mTimers.clear();
+}
